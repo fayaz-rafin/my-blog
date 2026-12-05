@@ -2,7 +2,6 @@
 title: "My First Post"
 description: "Why I started blogging and what you'll find here"
 date: "2025-04-09"
-readTime: "3 min read"
 ---
 
 # Hey! Welcome to my Blog! 👋

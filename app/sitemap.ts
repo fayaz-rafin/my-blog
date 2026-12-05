@@ -5,7 +5,6 @@ import { getBlogPosts } from '@/lib/blog'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://fayazrafin.xyz'
 
-  // Static routes with their priorities and change frequencies
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -34,7 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  // Dynamic blog post routes
   const blogRoutes: MetadataRoute.Sitemap = getBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.dateIso),

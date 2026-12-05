@@ -13,7 +13,6 @@ export type Language = 'en' | 'fr'
 
 interface LanguageContextValue {
   language: Language
-  setLanguage: (language: Language) => void
   toggleLanguage: () => void
 }
 
@@ -27,44 +26,12 @@ const detectDefaultLanguage = (): Language => {
     return 'en'
   }
 
-  const preferredLocales: string[] = []
+  const locales = [
+    ...(Array.isArray(navigator.languages) ? navigator.languages : []),
+    navigator.language,
+  ]
 
-  if (Array.isArray(navigator.languages)) {
-    preferredLocales.push(...navigator.languages)
-  }
-
-  if (navigator.language) {
-    preferredLocales.push(navigator.language)
-  }
-
-  try {
-    const resolved = Intl.DateTimeFormat().resolvedOptions().locale
-    if (resolved) {
-      preferredLocales.push(resolved)
-    }
-  } catch {
-    // ignore
-  }
-
-  const lowered = preferredLocales
-    .map((locale) => locale?.toLowerCase?.())
-    .filter(Boolean) as string[]
-
-  const hasFrenchPreference = lowered.some((locale) => {
-    if (!locale) {
-      return false
-    }
-
-    return (
-      locale.startsWith('fr') ||
-      locale.endsWith('-fr') ||
-      locale.endsWith('_fr') ||
-      locale === 'fr-ca' ||
-      locale === 'fr-fr'
-    )
-  })
-
-  return hasFrenchPreference ? 'fr' : 'en'
+  return locales.some((locale) => locale?.toLowerCase().startsWith('fr')) ? 'fr' : 'en'
 }
 
 const setHtmlLangAttribute = (language: Language) => {
@@ -127,31 +94,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setHtmlLangAttribute(language)
 
-    if (typeof window === 'undefined') {
-      return
-    }
-
     if (!window.localStorage.getItem(LANGUAGE_STORAGE_KEY)) {
       writeLanguage(language)
     }
   }, [language])
 
-  const setLanguage = useCallback((nextLanguage: Language) => {
+  const toggleLanguage = useCallback(() => {
+    const nextLanguage: Language = language === 'en' ? 'fr' : 'en'
     writeLanguage(nextLanguage)
     setHtmlLangAttribute(nextLanguage)
-  }, [])
-
-  const toggleLanguage = useCallback(() => {
-    setLanguage(language === 'en' ? 'fr' : 'en')
-  }, [language, setLanguage])
+  }, [language])
 
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
-      setLanguage,
       toggleLanguage,
     }),
-    [language, setLanguage, toggleLanguage],
+    [language, toggleLanguage],
   )
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>

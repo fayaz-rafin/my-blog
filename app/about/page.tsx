@@ -3,7 +3,6 @@
 import React, { useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 
 import { useLanguage } from '@/components/language-provider'
 
@@ -120,8 +119,6 @@ const copy = {
       `As an extrovert, I thrive on social interactions and community engagement. Whether it's discussing the latest tech trends, sharing cooking recipes, or getting lost in a good book, I'm always eager to connect with people who share similar interests.`,
     ],
     workHeading: '02 / Work',
-    resumeQuestion: 'Want the full picture?',
-    resumeCta: 'Resume',
     skillsHeading: '03 / Stack',
     programmingHeading: 'Languages',
     frameworksHeading: 'Libraries & Frameworks',
@@ -139,8 +136,6 @@ const copy = {
       `Grand extraverti, j’aime les échanges et la vie communautaire. Que ce soit pour discuter des dernières tendances tech, partager des recettes ou parler de livres, j’adore rencontrer des personnes qui partagent les mêmes centres d’intérêt.`,
     ],
     workHeading: '02 / Parcours',
-    resumeQuestion: 'Envie d’en voir davantage ?',
-    resumeCta: 'CV',
     skillsHeading: '03 / Stack',
     programmingHeading: 'Langages',
     frameworksHeading: 'Bibliothèques & frameworks',
@@ -254,13 +249,6 @@ export default function Page(): React.JSX.Element {
               )
             })}
           </ul>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <p className="text-sm text-[var(--muted-raw)]">{content.resumeQuestion}</p>
-            <Link href="/resume/resume.pdf" className="link-raw" target="_blank" rel="noopener noreferrer">
-              {content.resumeCta}
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
         </section>
 
         <section className="space-y-10">

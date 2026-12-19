@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo } from 'react'
+import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -113,10 +113,10 @@ const copy = {
     index: '01 / About',
     title: 'About',
     intro: [
-      `Hi! I'm Fayaz, a software engineer based in Toronto, Canada. Originally from Dhaka, Bangladesh, I'm currently pursuing my degree in Computer Engineering at York University, where I've found my passion at the intersection of hardware and software.`,
-      `My journey in tech has been shaped by my love for both hardware and software. While my Electrical Engineering background satisfies my curiosity for hardware systems, my internship at Radar in 2022 helped me discover my true calling in software engineering. This unique perspective allows me to approach problems with both hardware and software solutions in mind.`,
-      `When I'm not coding or tinkering with hardware, you'll find me exploring the vibrant streets of downtown Toronto or embarking on outdoor adventures — from tobogganing in winter to hiking and beach trips in summer. I'm an avid gamer with a particular love for roguelikes like <link href="https://enterthegungeon.com/">Enter the Gungeon</link> and <link href="https://dead-cells.com/">Dead Cells</link>. You can also catch me diving into the worlds of <link href="https://www.minecraft.net/en-us">Minecraft</link> and <link href="https://play.pokemonshowdown.com/">Pokemon</link>.`,
-      `As an extrovert, I thrive on social interactions and community engagement. Whether it's discussing the latest tech trends, sharing cooking recipes, or getting lost in a good book, I'm always eager to connect with people who share similar interests.`,
+      <>Hi! I&apos;m Fayaz, a software engineer based in Toronto, Canada. Originally from Dhaka, Bangladesh, I&apos;m currently pursuing my degree in Computer Engineering at York University, where I&apos;ve found my passion at the intersection of hardware and software.</>,
+      <>My journey in tech has been shaped by my love for both hardware and software. While my Electrical Engineering background satisfies my curiosity for hardware systems, my internship at Radar in 2022 helped me discover my true calling in software engineering. This unique perspective allows me to approach problems with both hardware and software solutions in mind.</>,
+      <>When I&apos;m not coding or tinkering with hardware, you&apos;ll find me exploring the vibrant streets of downtown Toronto or embarking on outdoor adventures — from tobogganing in winter to hiking and beach trips in summer. I&apos;m an avid gamer with a particular love for roguelikes like <a href="https://enterthegungeon.com/" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Enter the Gungeon</a> and <a href="https://dead-cells.com/" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Dead Cells</a>. You can also catch me diving into the worlds of <a href="https://www.minecraft.net/en-us" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Minecraft</a> and <a href="https://play.pokemonshowdown.com/" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Pokemon</a>.</>,
+      <>As an extrovert, I thrive on social interactions and community engagement. Whether it&apos;s discussing the latest tech trends, sharing cooking recipes, or getting lost in a good book, I&apos;m always eager to connect with people who share similar interests.</>,
     ],
     workHeading: '02 / Work',
     skillsHeading: '03 / Stack',
@@ -130,10 +130,10 @@ const copy = {
     index: '01 / À propos',
     title: 'À propos',
     intro: [
-      `Bonjour ! Je suis Fayaz, ingénieur logiciel basé à Toronto, Canada, originaire de Dhaka au Bangladesh. Je poursuis actuellement un diplôme en génie informatique à l’Université York, où j’ai découvert ma passion pour la rencontre entre matériel et logiciel.`,
-      `Mon parcours en technologie est façonné par mon affection pour le matériel et le logiciel. Si ma formation en génie électrique nourrit ma curiosité pour les systèmes matériels, mon stage chez Radar en 2022 a confirmé mon intérêt pour le génie logiciel. Cette perspective hybride me permet d’aborder les problèmes sous les deux angles.`,
-      `Lorsque je ne code pas ou ne bricole pas, je profite de Toronto ou je pars en escapades : luge en hiver, randonnées et escapades à la plage en été. J’adore les roguelikes comme <link href="https://enterthegungeon.com/">Enter the Gungeon</link> et <link href="https://dead-cells.com/">Dead Cells</link>. Je plonge aussi dans l’univers de <link href="https://www.minecraft.net/en-us">Minecraft</link> et <link href="https://play.pokemonshowdown.com/">Pokemon</link>.`,
-      `Grand extraverti, j’aime les échanges et la vie communautaire. Que ce soit pour discuter des dernières tendances tech, partager des recettes ou parler de livres, j’adore rencontrer des personnes qui partagent les mêmes centres d’intérêt.`,
+      <>Bonjour ! Je suis Fayaz, ingénieur logiciel basé à Toronto, Canada, originaire de Dhaka au Bangladesh. Je poursuis actuellement un diplôme en génie informatique à l’Université York, où j’ai découvert ma passion pour la rencontre entre matériel et logiciel.</>,
+      <>Mon parcours en technologie est façonné par mon affection pour le matériel et le logiciel. Si ma formation en génie électrique nourrit ma curiosité pour les systèmes matériels, mon stage chez Radar en 2022 a confirmé mon intérêt pour le génie logiciel. Cette perspective hybride me permet d’aborder les problèmes sous les deux angles.</>,
+      <>Lorsque je ne code pas ou ne bricole pas, je profite de Toronto ou je pars en escapades : luge en hiver, randonnées et escapades à la plage en été. J’adore les roguelikes comme <a href="https://enterthegungeon.com/" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Enter the Gungeon</a> et <a href="https://dead-cells.com/" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Dead Cells</a>. Je plonge aussi dans l’univers de <a href="https://www.minecraft.net/en-us" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Minecraft</a> et <a href="https://play.pokemonshowdown.com/" className="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">Pokemon</a>.</>,
+      <>Grand extraverti, j’aime les échanges et la vie communautaire. Que ce soit pour discuter des dernières tendances tech, partager des recettes ou parler de livres, j’adore rencontrer des personnes qui partagent les mêmes centres d’intérêt.</>,
     ],
     workHeading: '02 / Parcours',
     skillsHeading: '03 / Stack',
@@ -178,17 +178,6 @@ export default function Page(): React.JSX.Element {
   const { language } = useLanguage()
   const content = copy[language]
 
-  const introParagraphs = useMemo(
-    () =>
-      content.intro.map((paragraph) =>
-        paragraph.replace(
-          /<link href="([^"]+)">([^<]+)<\/link>/g,
-          `<a href="$1" class="text-[var(--accent-raw)] underline-offset-2 hover:underline" target="_blank" rel="noreferrer">$2</a>`,
-        ),
-      ),
-    [content],
-  )
-
   return (
     <main className="pb-16">
       <div className="mx-auto max-w-3xl">
@@ -198,16 +187,17 @@ export default function Page(): React.JSX.Element {
         </header>
 
         <section className="mb-14 space-y-4 sm:mb-20 sm:space-y-5">
-          {introParagraphs.map((paragraph, index) => (
+          {content.intro.map((paragraph, index) => (
             <p
-              key={paragraph}
+              key={index}
               className={
                 index === 0
                   ? 'text-base leading-relaxed text-[var(--text-raw)] sm:text-xl'
                   : 'text-[0.9375rem] leading-relaxed text-[var(--muted-raw)] sm:text-lg'
               }
-              dangerouslySetInnerHTML={{ __html: paragraph }}
-            />
+            >
+              {paragraph}
+            </p>
           ))}
         </section>
 

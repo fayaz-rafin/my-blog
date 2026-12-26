@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePathname } from 'next/navigation'
 
-import { cn } from '@/lib/utils'
 import { LanguageToggle } from '@/components/language-toggle'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { useLanguage } from '@/components/language-provider'
@@ -27,6 +26,9 @@ export function Navbar() {
     [language],
   )
 
+  const isNavItemActive = (href: string) =>
+    pathname === href || (href === '/blog' && pathname.startsWith('/blog/'))
+
   return (
     <header className="pointer-events-none fixed top-0 left-0 right-0 z-50 border-b border-[color:var(--hairline)] bg-[var(--nav-bg)] pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="pointer-events-auto mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -41,15 +43,12 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {navItems.map((item) => {
-            const isActive = pathname === item.href
+            const isActive = isNavItemActive(item.href)
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={cn(
-                  'relative px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-raw)]',
-                  isActive ? 'text-[var(--accent-raw)]' : 'text-[var(--muted-raw)] hover:text-[var(--text-raw)]',
-                )}
+                className={`relative px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-raw)] ${isActive ? 'text-[var(--accent-raw)]' : 'text-[var(--muted-raw)] hover:text-[var(--text-raw)]'}`}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {item.label}
@@ -105,22 +104,20 @@ export function Navbar() {
             aria-label="Mobile"
           >
             <div className="space-y-1 px-4 py-3">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    'block w-full border border-transparent px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] transition-colors',
-                    pathname === item.href
-                      ? 'border-[var(--accent-raw)]/40 text-[var(--accent-raw)]'
-                      : 'text-[var(--muted-raw)] hover:text-[var(--text-raw)]',
-                  )}
-                  aria-current={pathname === item.href ? 'page' : undefined}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {navItems.map((item) => {
+                const isActive = isNavItemActive(item.href)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`block w-full border border-transparent px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${isActive ? 'border-[var(--accent-raw)]/40 text-[var(--accent-raw)]' : 'text-[var(--muted-raw)] hover:text-[var(--text-raw)]'}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
             </div>
           </motion.nav>
         )}

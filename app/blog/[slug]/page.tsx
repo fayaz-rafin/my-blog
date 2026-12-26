@@ -37,54 +37,60 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
+const omitNode = <T extends { node?: unknown }>(props: T) => {
+  const rest = { ...props }
+  delete rest.node
+  return rest
+}
+
 const components: Components = {
   h1: ({ children, ...props }) => (
-    <h2 className="blog-section-title" {...props}>
+    <h2 className="blog-section-title" {...omitNode(props)}>
       {children}
     </h2>
   ),
   h2: ({ children, ...props }) => (
-    <h2 className="blog-section-title" {...props}>
+    <h2 className="blog-section-title" {...omitNode(props)}>
       {children}
     </h2>
   ),
   h3: ({ children, ...props }) => (
-    <h3 className="blog-display-title mt-10 mb-3 text-[clamp(1.25rem,2vw,1.5rem)]" {...props}>
+    <h3 className="blog-display-title mt-10 mb-3 text-[clamp(1.25rem,2vw,1.5rem)]" {...omitNode(props)}>
       {children}
     </h3>
   ),
   h4: ({ children, ...props }) => (
-    <h4 className="mt-8 mb-2 text-base font-semibold tracking-[-0.01em] text-[var(--text-raw)]" {...props}>
+    <h4 className="mt-8 mb-2 text-base font-semibold tracking-[-0.01em] text-[var(--text-raw)]" {...omitNode(props)}>
       {children}
     </h4>
   ),
   p: ({ children, ...props }) => (
-    <p className="blog-paragraph" {...props}>
+    <p className="blog-paragraph" {...omitNode(props)}>
       {children}
     </p>
   ),
   a: ({ children, href, ...props }) => (
-    <a href={href} className="blog-link" {...props}>
+    <a href={href} className="blog-link" {...omitNode(props)}>
       {children}
     </a>
   ),
   ul: ({ children, ...props }) => (
-    <ul className="blog-list list-disc" {...props}>
+    <ul className="blog-list list-disc" {...omitNode(props)}>
       {children}
     </ul>
   ),
   ol: ({ children, ...props }) => (
-    <ol className="blog-list list-decimal" {...props}>
+    <ol className="blog-list list-decimal" {...omitNode(props)}>
       {children}
     </ol>
   ),
   li: ({ children, ...props }) => (
-    <li className="my-1.5 pl-1" {...props}>
+    <li className="my-1.5 pl-1" {...omitNode(props)}>
       {children}
     </li>
   ),
   blockquote: ({ children, ...props }) => (
-    <blockquote className="blog-quote" {...props}>
+    <blockquote className="blog-quote" {...omitNode(props)}>
       {children}
     </blockquote>
   ),
@@ -92,26 +98,26 @@ const components: Components = {
     const isInline = !className
     if (isInline) {
       return (
-        <code className="blog-inline-code" {...props}>
+        <code className="blog-inline-code" {...omitNode(props)}>
           {children}
         </code>
       )
     }
 
     return (
-      <code className={`${className ?? ''} blog-code-block`} {...props}>
+      <code className={`${className ?? ''} blog-code-block`} {...omitNode(props)}>
         {children}
       </code>
     )
   },
   pre: ({ children, ...props }) => (
-    <pre className="blog-pre" {...props}>
+    <pre className="blog-pre" {...omitNode(props)}>
       {children}
     </pre>
   ),
   table: ({ children, ...props }) => (
     <div className="my-8 overflow-auto border border-[color:var(--hairline-strong)]">
-      <table className="w-full border-collapse" {...props}>
+      <table className="w-full border-collapse" {...omitNode(props)}>
         {children}
       </table>
     </div>
@@ -119,7 +125,7 @@ const components: Components = {
   th: ({ children, ...props }) => (
     <th
       className="border-b border-[color:var(--hairline-strong)] bg-[var(--surface-hover)] px-4 py-3 text-left font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-raw)]"
-      {...props}
+      {...omitNode(props)}
     >
       {children}
     </th>
@@ -127,31 +133,28 @@ const components: Components = {
   td: ({ children, ...props }) => (
     <td
       className="border-b border-[color:var(--hairline)] px-4 py-3 text-[0.95rem] text-[var(--muted-raw)]"
-      {...props}
+      {...omitNode(props)}
     >
       {children}
     </td>
   ),
   img: ({ alt = '', src, ...props }) => {
-    const imageProps = { ...props } as Record<string, unknown>
-    delete imageProps.node
-
     return (
       <span className="blog-figure">
         {/* eslint-disable-next-line @next/next/no-img-element -- markdown content images */}
-        <img alt={alt} src={src} className="blog-image" {...imageProps} />
+        <img alt={alt} src={src} className="blog-image" {...omitNode(props)} />
         {alt ? <span className="blog-caption">{alt}</span> : null}
       </span>
     )
   },
-  hr: (props) => <hr className="blog-rule" {...props} />,
+  hr: (props) => <hr className="blog-rule" {...omitNode(props)} />,
   strong: ({ children, ...props }) => (
-    <strong className="font-semibold text-[var(--text-raw)]" {...props}>
+    <strong className="font-semibold text-[var(--text-raw)]" {...omitNode(props)}>
       {children}
     </strong>
   ),
   em: ({ children, ...props }) => (
-    <em className="font-display italic" {...props}>
+    <em className="font-display italic" {...omitNode(props)}>
       {children}
     </em>
   ),
@@ -169,7 +172,7 @@ export default async function BlogPost({ params }: PageProps) {
   }
 
   const { cover, body, readTime, dateIso, date: formattedDate } = post
-  const description = typeof post.description === 'string' ? post.description.trim() : ''
+  const description = post.description.trim()
 
   return (
     <main className="pb-16">

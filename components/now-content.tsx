@@ -1,8 +1,8 @@
 'use client'
 
-import { useMemo } from 'react'
-
 import { useLanguage, type Language } from '@/components/language-provider'
+
+const lastUpdatedIso = '2026-04-18T12:00:00.000Z'
 
 const formatDateForLanguage = (language: Language, date: Date) =>
   new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', {
@@ -11,14 +11,10 @@ const formatDateForLanguage = (language: Language, date: Date) =>
     day: 'numeric',
   }).format(date)
 
-interface NowContentProps {
-  lastUpdatedIso: string
-}
-
-export default function NowContent({ lastUpdatedIso }: NowContentProps): React.ReactElement {
+export default function NowContent(): React.ReactElement {
   const { language } = useLanguage()
   const isFrench = language === 'fr'
-  const lastUpdatedDate = useMemo(() => new Date(lastUpdatedIso), [lastUpdatedIso])
+  const lastUpdatedDate = new Date(lastUpdatedIso)
   const formattedDate = formatDateForLanguage(language, lastUpdatedDate)
 
   return (

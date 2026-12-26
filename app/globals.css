@@ -7,13 +7,6 @@
 
 @font-face {
   font-family: 'MinionPro';
-  src: url('/fonts/MinionPro-Medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'MinionPro';
   src: url('/fonts/MinionPro-Semibold.otf') format('opentype');
   font-weight: 600;
   font-style: normal;
